@@ -73,7 +73,6 @@ refresh_token_reuse_interval = 10
 enable_signup = true
 
 [auth.email]
-# Allow/disallow the email provider. When false, users can't sign up or sign in with email.
 enabled = true
 # If enabled, a user will be required to confirm any email change on both the old, and new email
 # addresses. If disabled, only the new email is required to confirm.
@@ -87,7 +86,6 @@ enable_confirmations = false
 # content_path = "./supabase/templates/invite.html"
 
 [auth.sms]
-# Allow/disallow the phone provider. When false, users can't sign up or sign in with SMS.
 enabled = true
 # If enabled, users need to confirm their phone number before signing in.
 enable_confirmations = false
