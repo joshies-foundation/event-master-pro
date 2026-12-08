@@ -82,7 +82,6 @@ export default class LoggedInAppShellComponent {
     ),
   );
 
-  // pageAnimationLayer misses the navigation that created this shell, so read the router state instead
   readonly onTabRoot = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),

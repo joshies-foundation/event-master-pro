@@ -1,11 +1,12 @@
 import { booleanAttribute, Component, computed, input } from '@angular/core';
 import { FooterLinkComponent, FooterLinkModel } from './footer-link.component';
 
+const maxTabsAtFullSpacing = 5;
+
 @Component({
   selector: 'joshies-footer',
   imports: [FooterLinkComponent],
   template: `
-    <!-- Spacer, which also keeps the page's last content clear of the home indicator -->
     <div
       [class]="
         visible()
@@ -24,7 +25,6 @@ import { FooterLinkComponent, FooterLinkModel } from './footer-link.component';
         <joshies-footer-link [model]="footerLink" />
       }
 
-      <!-- Disabled Cover -->
       @if (disabled()) {
         <div
           class="absolute inset-0 rounded-full bg-app-background-color/70"
@@ -33,9 +33,8 @@ import { FooterLinkComponent, FooterLinkModel } from './footer-link.component';
     </nav>
   `,
   host: {
-    // the bar dips into the home indicator zone, like iOS floating tab bars
     class:
-      '[--tab-bar-bottom:max(0.75rem,env(safe-area-inset-bottom,0px)_-_0.75rem)]',
+      '[--home-indicator-overlap:0.75rem] [--tab-bar-bottom:max(0.75rem,env(safe-area-inset-bottom,0px)_-_var(--home-indicator-overlap))]',
   },
 })
 export class FooterComponent {
@@ -43,6 +42,7 @@ export class FooterComponent {
   disabled = input(false, { transform: booleanAttribute });
   visible = input.required<boolean>();
 
-  // past 5 tabs, labels like "Analytics" need tighter spacing to fit a 375px-wide phone
-  readonly compact = computed(() => this.footerLinks().length > 5);
+  readonly compact = computed(
+    () => this.footerLinks().length > maxTabsAtFullSpacing,
+  );
 }
