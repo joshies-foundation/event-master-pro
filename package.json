@@ -71,7 +71,7 @@
     "@ngx-env/builder": "^22.1.0",
     "@playwright/test": "^1.65.2",
     "angular-eslint": "^22.8.0",
-    "cf": "1.0.0-beta.21",
+    "cf": "1.0.0",
     "eslint": "^10.16.0",
     "lint-staged": "^17.7.0",
     "postgres": "^3.4.9",
@@ -81,7 +81,7 @@
     "supabase": "2.122.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
-    "wrangler": "4.152.0"
+    "wrangler": "4.172.0"
   },
   "engines": {
     "node": "26",
