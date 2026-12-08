@@ -74,7 +74,7 @@
     "cf": "1.0.0",
     "eslint": "^10.16.0",
     "lint-staged": "^17.7.0",
-    "postgres": "^3.4.9",
+    "postgres": "^4.2.0",
     "pre-commit": "^2.0.0",
     "prettier": "3.10.2",
     "prettier-plugin-tailwindcss": "0.8.1",
