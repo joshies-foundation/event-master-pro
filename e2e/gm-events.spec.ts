@@ -3,6 +3,7 @@ import { sql } from './support/db';
 import {
   confirmDialog,
   expect,
+  goBack,
   openTab,
   test,
   waitForWebKitToFinishLoading,
@@ -126,6 +127,7 @@ test('a swap of later events mid-session leaves played and current rounds alone'
     await expect(row(page, name).locator('.pi-bars')).toHaveCount(0);
   }
 
+  await goBack(page);
   await openTab(page, 'Home');
   await expect(
     page.locator('joshies-event-info').getByRole('heading', { level: 4 }),

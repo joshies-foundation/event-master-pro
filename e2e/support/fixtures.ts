@@ -157,6 +157,14 @@ export async function openTab(page: Page, name: string): Promise<void> {
   await page.locator('nav').getByRole('link', { name }).tap();
 }
 
+export async function goBack(page: Page): Promise<void> {
+  const from = page.url();
+  const back = page.locator('joshies-header-link a:has(.pi-chevron-left)');
+  await expect(back).toHaveCount(1);
+  await back.tap();
+  await expect(page).not.toHaveURL(from);
+}
+
 export function acceptNextDialog(page: Page, value?: string): Promise<string> {
   return new Promise((resolve) => {
     page.once('dialog', async (dialog) => {

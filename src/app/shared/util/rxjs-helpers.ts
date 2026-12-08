@@ -65,17 +65,6 @@ export function distinctUntilIdChanged<
   );
 }
 
-export function notifyOnMutation(
-  target: Node,
-  options: MutationObserverInit,
-): Observable<void> {
-  return new Observable((subscriber) => {
-    const mutation = new MutationObserver(() => subscriber.next());
-    mutation.observe(target, options);
-    return () => mutation.disconnect();
-  });
-}
-
 export function observeMediaQuery(query: string): Observable<boolean> {
   const mediaQuery = window.matchMedia(query);
   return fromEvent<MediaQueryList>(mediaQuery, 'change').pipe(

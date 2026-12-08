@@ -4,6 +4,7 @@ import {
   card,
   confirmDialog,
   expect,
+  goBack,
   openTab,
   test,
   typeNumber,
@@ -55,6 +56,7 @@ test('the GM adds points to a player with a reason', async ({
     where player_id = ${seed.colin.playerId} and description = 'GM Discretion: Best costume'`;
   expect(transactions.map((row) => Number(row.num_points))).toEqual([5]);
 
+  await goBack(page);
   await openTab(page, 'Analytics');
   await page.getByRole('button', { name: 'All Transactions' }).tap();
   await expect(page).toHaveURL(/\/analytics\/transactions$/);
@@ -62,6 +64,7 @@ test('the GM adds points to a player with a reason', async ({
     page.getByRole('row', { name: /^GM Discretion: Best costume .* \+5$/ }),
   ).toHaveCount(1);
 
+  await goBack(page);
   await openTab(page, 'Home');
   await expect(page.getByRole('row', { name: /Colin 38/ })).toBeVisible();
 });
@@ -84,6 +87,7 @@ test('the GM replaces a score outright', async ({
 
   await expect(page).toHaveURL(/\/gm-tools\/override-points$/);
   await expect.poll(() => score(seed.josh.playerId)).toBe(100);
+  await goBack(page);
   await openTab(page, 'Home');
   await expect(page.getByRole('row').nth(1)).toHaveText(/Josh\s*100/);
 });
@@ -108,6 +112,7 @@ test('taking points away can feed the bank', async ({
 
   await expect(page).toHaveURL(/\/gm-tools\/override-points$/);
   expect(await score(seed.colin.playerId)).toBe(seed.colin.score - 3);
+  await goBack(page);
   await openTab(page, 'Home');
   await expect(card(page, 'Bank Balance')).toContainText('3 points');
 });

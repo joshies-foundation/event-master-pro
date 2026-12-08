@@ -4,6 +4,7 @@ const profileRoutes: Routes = [
   {
     path: '',
     loadComponent: () => import('./profile-page/profile-page.component'),
+    data: { pageAnimationLayer: 0 },
   },
 ];
 
