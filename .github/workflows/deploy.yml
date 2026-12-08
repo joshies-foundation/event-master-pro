@@ -25,12 +25,12 @@ jobs:
     outputs:
       pending: ${{ steps.dry-run.outputs.pending }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/install
       - name: List the migrations pending on PROD
         id: dry-run
         run: |
-          plan=$(npx supabase db push --dry-run --skip-vault --yes --output-format json --project-ref "$SUPABASE_PROD_REF" </dev/null)
+          plan=$(npx supabase db push --dry-run --skip-vault --yes --output-format json --remote="$SUPABASE_PROD_REF" </dev/null)
           pending=$(jq -n 'input.upToDate | if type == "boolean" then not else error("upToDate is not a boolean") end' <<<"$plan")
           echo "pending=$pending" >>"$GITHUB_OUTPUT"
           jq -r 'if .upToDate then "No migrations are pending on PROD." else "Migrations pending on PROD:", "", (.migrations[] | "- `\(.)`") end' <<<"$plan" >>"$GITHUB_STEP_SUMMARY"
@@ -49,12 +49,12 @@ jobs:
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/install
       - name: Push migrations to TEST
-        run: npx supabase db push --skip-vault --yes --project-ref "$SUPABASE_TEST_REF" </dev/null
+        run: npx supabase db push --skip-vault --yes --remote="$SUPABASE_TEST_REF" </dev/null
       - name: Push migrations to PROD
-        run: npx supabase db push --skip-vault --yes --project-ref "$SUPABASE_PROD_REF" </dev/null
+        run: npx supabase db push --skip-vault --yes --remote="$SUPABASE_PROD_REF" </dev/null
 
   deploy:
     needs: [plan-migrations, migrate]
@@ -74,7 +74,7 @@ jobs:
       NG_APP_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NG_APP_SUPABASE_PUBLISHABLE_KEY }}
       NG_APP_VAPID_PUBLIC_KEY: ${{ vars.NG_APP_VAPID_PUBLIC_KEY }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/install
       - name: Check the build variables
         run: |

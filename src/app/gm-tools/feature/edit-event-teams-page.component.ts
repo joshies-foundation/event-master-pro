@@ -270,6 +270,7 @@ const unassignedPlayerDropListId = `${dropListIdPrefix}unassigned`;
             inputStyleClass="w-full"
             inputId="random-team-count-input"
             [(ngModel)]="randomTeamCount"
+            [maxFractionDigits]="0"
             showButtons
             buttonLayout="horizontal"
             incrementButtonIcon="pi pi-plus"

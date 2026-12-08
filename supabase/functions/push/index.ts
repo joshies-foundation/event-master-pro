@@ -1,6 +1,5 @@
 import { Hono, MiddlewareHandler } from 'hono';
-import { HTTPException } from 'hono/dist/types/http-exception';
-import { StatusCode } from 'hono/dist/types/utils/http-status';
+import { HTTPException } from 'hono/http-exception';
 import { corsHeaders } from '../_shared/cors.ts';
 import {
   getPlayerDisplayName,
@@ -278,11 +277,10 @@ app.post('/prize-token', requireUser, async (c) => {
 app.onError((err, c) => {
   if (err instanceof HTTPException) {
     const errorResponse = err.getResponse();
-    return c.body(
-      errorResponse.body,
-      errorResponse.status as StatusCode,
-      corsHeaders,
-    );
+    for (const [name, value] of Object.entries(corsHeaders)) {
+      errorResponse.headers.set(name, value);
+    }
+    return errorResponse;
   }
 
   return c.body(err.message, 500, corsHeaders);

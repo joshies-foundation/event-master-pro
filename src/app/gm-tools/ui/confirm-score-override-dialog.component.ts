@@ -26,8 +26,7 @@ export const confirmOverrideDialogKey = 'confirm-override';
           <!-- Prompt -->
           <p class="mb-6">
             Do you want to submit this override for
-            <strong>{{ model().player.display_name }}</strong
-            >?
+            <strong>{{ model().player.display_name }}</strong>?
           </p>
 
           <!-- Data Table -->

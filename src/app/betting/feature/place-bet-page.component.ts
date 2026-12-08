@@ -229,6 +229,7 @@ import { Textarea } from '@openng/optimus-ui/textarea';
             <p-input-number
               #inputRequesterBet
               [(ngModel)]="requesterBet"
+              [maxFractionDigits]="0"
               [showButtons]="true"
               buttonLayout="horizontal"
               [step]="1"
@@ -251,6 +252,7 @@ import { Textarea } from '@openng/optimus-ui/textarea';
               <p-input-number
                 #inputOpponentBet
                 [(ngModel)]="opponentBet"
+                [maxFractionDigits]="0"
                 [showButtons]="true"
                 buttonLayout="horizontal"
                 [step]="1"

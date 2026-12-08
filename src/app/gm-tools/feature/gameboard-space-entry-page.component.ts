@@ -140,6 +140,7 @@ export type GameboardSpaceEntryFormModel = Record<
                 />
                 <p-input-number
                   formControlName="distanceTraveled"
+                  [maxFractionDigits]="0"
                   [showButtons]="true"
                   buttonLayout="horizontal"
                   [step]="1"
@@ -223,6 +224,7 @@ export type GameboardSpaceEntryFormModel = Record<
               ) {
                 <p-input-number
                   formControlName="chancePointsAmount"
+                  [maxFractionDigits]="0"
                   [showButtons]="true"
                   buttonLayout="horizontal"
                   [step]="1"
