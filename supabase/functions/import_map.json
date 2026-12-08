@@ -1,7 +1,7 @@
 {
   "imports": {
     "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2",
-    "hono": "jsr:@hono/hono@4.13.23",
-    "hono/http-exception": "jsr:@hono/hono@4.13.23/http-exception"
+    "hono": "jsr:@hono/hono@5.0.0",
+    "hono/http-exception": "jsr:@hono/hono@5.0.0/http-exception"
   }
 }
