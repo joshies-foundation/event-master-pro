@@ -101,6 +101,7 @@ import { ParticipantListPipe } from '../../shared/ui/participant-list.pipe';
                 <p-input-number
                   #input
                   [formControlName]="team.id"
+                  [maxFractionDigits]="0"
                   [showButtons]="true"
                   buttonLayout="horizontal"
                   [step]="1"

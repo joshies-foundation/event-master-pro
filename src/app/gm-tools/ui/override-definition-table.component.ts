@@ -53,6 +53,7 @@ export interface OverrideDefinitionTableModel {
             @if (showChangeInput()) {
               <p-input-number
                 [ngModel]="userDefinedChangeValue()"
+                [maxFractionDigits]="0"
                 (ngModelChange)="userDefinedChangeValue.set(toNumber($event))"
                 [showButtons]="true"
                 buttonLayout="horizontal"
@@ -85,6 +86,7 @@ export interface OverrideDefinitionTableModel {
             @if (showReplaceInput()) {
               <p-input-number
                 [ngModel]="userDefinedReplacementValue()"
+                [maxFractionDigits]="0"
                 (ngModelChange)="
                   userDefinedReplacementValue.set(toNumber($event))
                 "

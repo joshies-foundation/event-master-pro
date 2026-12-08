@@ -35,6 +35,7 @@ import { RadioButtonModule } from '@openng/optimus-ui/radiobutton';
       <p-input-number
         #numTeamsInput
         [(ngModel)]="selectedNumberOfTeams"
+        [maxFractionDigits]="0"
         [showButtons]="true"
         buttonLayout="horizontal"
         [step]="1"

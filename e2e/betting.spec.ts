@@ -100,6 +100,18 @@ test('the opponent can reject a bet request', async ({
   expect(await score(seed.leo.playerId)).toBe(seed.leo.score);
 });
 
+test('the wager field takes whole points only', async ({ page, login }) => {
+  await login();
+  await openTab(page, 'Betting');
+  await page.getByRole('link', { name: 'Custom' }).tap();
+  const wager = page.getByRole('spinbutton');
+  await wager.tap();
+  await wager.press('ControlOrMeta+a');
+  await wager.press('Backspace');
+  await wager.pressSequentially('2.5', { delay: 30 });
+  await expect(wager).toHaveValue('25');
+});
+
 test('the requester can cancel a bet before it is accepted', async ({
   page,
   login,

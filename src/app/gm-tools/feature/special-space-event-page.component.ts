@@ -240,6 +240,7 @@ interface PlayerWithScoreChanges extends PlayerWithUserAndRankInfo {
                     }}
                     <p-input-number
                       [(ngModel)]="score"
+                      [maxFractionDigits]="0"
                       [showButtons]="true"
                       buttonLayout="horizontal"
                       [step]="1"

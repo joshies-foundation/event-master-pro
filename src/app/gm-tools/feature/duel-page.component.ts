@@ -161,6 +161,7 @@ interface PlayerWithScoreChanges extends PlayerWithUserAndRankInfo {
                     [min]="1"
                     [max]="100"
                     [(ngModel)]="selectedWagerPercentage"
+                    [maxFractionDigits]="0"
                     [disabled]="backendActionInProgress()"
                   />
                 </label>
