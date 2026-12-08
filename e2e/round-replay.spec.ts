@@ -1,5 +1,11 @@
 import { connect, resetDatabase, sql } from './support/db';
-import { confirmDialog, expect, openTab, test } from './support/fixtures';
+import {
+  confirmDialog,
+  expect,
+  goBack,
+  openTab,
+  test,
+} from './support/fixtures';
 import { seed } from './support/seed';
 
 const round = 2;
@@ -334,6 +340,7 @@ test('a GM replay of the gameboard moves after the event takes the duel wager fr
     .toEqual({ [molly]: { score: 10, tokens: 0 } });
   expect.soft(midReplay.roundScores).toEqual([]);
   await page.reload();
+  await goBack(page);
   await resolveDuel([/Colin\s*33\s*-7/, /Molly\s*50\s*\+7/]);
   const replay = await sessionState();
 

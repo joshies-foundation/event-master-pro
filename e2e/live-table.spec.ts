@@ -85,6 +85,7 @@ test('team members keep their order whatever order the rows arrive in', async ({
   await login();
   await page.goto('/gm-tools/enter-event-scores');
   await expectTeams();
+  await waitForWebKitToFinishLoading(page);
 
   let reversed = false;
   await page.route(
