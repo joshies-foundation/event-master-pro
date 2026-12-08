@@ -14,12 +14,12 @@
     "postinstall": "patch-package",
     "lint": "ng lint",
     "lint-staged": "lint-staged",
-    "generate-db-types": "supabase gen types typescript --local --schema public > src/app/shared/util/schema.ts && prettier --write src/app/shared/util/schema.ts && node supabase/scripts/write-schema-version.mjs",
+    "generate-db-types": "supabase gen types typescript --schema public > src/app/shared/util/schema.ts && prettier --write src/app/shared/util/schema.ts && node supabase/scripts/write-schema-version.mjs",
     "start-supabase": "node supabase/scripts/local-stack.mjs start",
     "stop-supabase": "supabase stop",
     "reset-supabase": "node supabase/scripts/local-stack.mjs reset",
     "create-migration": "supabase db diff -f",
-    "save-seed": "supabase db dump --data-only --local -x storage.buckets -x auth.audit_log_entries -x auth.sessions -x auth.refresh_tokens -x auth.mfa_amr_claims -x auth.one_time_tokens -x auth.flow_state -x public.user_notifications_subscription > supabase/seed.sql",
+    "save-seed": "supabase db dump --data-only -x storage.buckets -x auth.audit_log_entries -x auth.sessions -x auth.refresh_tokens -x auth.mfa_amr_claims -x auth.one_time_tokens -x auth.flow_state -x public.user_notifications_subscription > supabase/seed.sql",
     "edge-function-logs": "supabase stack logs --service functions --follow --output-format text",
     "e2e": "playwright test"
   },
@@ -78,7 +78,7 @@
     "pre-commit": "^2.0.0",
     "prettier": "3.10.2",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "supabase": "2.122.0",
+    "supabase": "3.5.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
     "wrangler": "4.172.0"
