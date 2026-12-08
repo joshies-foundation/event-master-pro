@@ -1,12 +1,17 @@
 import { Component, Signal, computed, inject, viewChild } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  NavigationEnd,
+  Router,
+  RouterOutlet,
+} from '@angular/router';
 import { FooterComponent } from '../ui/footer.component';
 import { FooterLinkModel } from '../ui/footer-link.component';
 import { PlayerService } from '../../shared/data-access/player.service';
 import { FooterService } from '../../shared/data-access/footer.service';
 import { layerPages } from '../../route-animations';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { map, of, switchMap, timer } from 'rxjs';
+import { filter, map, of, startWith, switchMap, timer } from 'rxjs';
 import { preventGlitchySwipeBackAnimation } from '../../shared/util/animation-helpers';
 import { ConfirmDialogModule } from '@openng/optimus-ui/confirmdialog';
 import { BetService } from '../../shared/data-access/bet.service';
@@ -37,6 +42,7 @@ import { serverRowsPending$ } from '../../shared/util/supabase-helpers';
       <joshies-footer
         [footerLinks]="footerLinks()"
         [disabled]="footerDisabled()"
+        [visible]="onTabRoot()"
       />
     }
 
@@ -74,6 +80,21 @@ export default class LoggedInAppShellComponent {
       this.routerOutlet,
       'pageAnimationLayer',
     ),
+  );
+
+  // pageAnimationLayer misses the navigation that created this shell, so read the router state instead
+  readonly onTabRoot = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      startWith(undefined),
+      map(
+        () =>
+          leafRoute(this.router.routerState.snapshot.root).data[
+            'pageAnimationLayer'
+          ] === 0,
+      ),
+    ),
+    { requireSync: true },
   );
 
   readonly showFooter = computed(
@@ -140,4 +161,8 @@ export default class LoggedInAppShellComponent {
       iconClassFill: 'ci-user-fill',
     },
   ]);
+}
+
+function leafRoute(route: ActivatedRouteSnapshot): ActivatedRouteSnapshot {
+  return route.firstChild ? leafRoute(route.firstChild) : route;
 }
