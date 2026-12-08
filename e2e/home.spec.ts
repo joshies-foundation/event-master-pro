@@ -74,13 +74,14 @@ test('tied players keep their order whatever order the rows arrive in', async ({
     async (route) => {
       const response = await route.fetch();
       const players: unknown[] = await response.json();
-      reversed = true;
       await route.fulfill({ response, json: players.reverse() });
+      reversed = true;
     },
   );
   await page.reload();
+  await expect.poll(() => reversed).toBe(true);
+  await page.unrouteAll({ behavior: 'wait' });
   await expectRankings();
-  expect(reversed).toBe(true);
 });
 
 test('every player tied for last place gets the poop emoji', async ({

@@ -93,11 +93,12 @@ test('team members keep their order whatever order the rows arrive in', async ({
     async (route) => {
       const response = await route.fetch();
       const rows: unknown[] = await response.json();
-      reversed = true;
       await route.fulfill({ response, json: rows.reverse() });
+      reversed = true;
     },
   );
   await page.reload();
-  await expectTeams();
   await expect.poll(() => reversed).toBe(true);
+  await page.unrouteAll({ behavior: 'wait' });
+  await expectTeams();
 });
