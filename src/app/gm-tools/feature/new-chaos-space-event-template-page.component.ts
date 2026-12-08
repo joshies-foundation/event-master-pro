@@ -47,8 +47,7 @@ import {
         <div class="block">
           <p class="mb-6">
             Are you sure you want to create the Chaos Space Event
-            <strong>{{ chaosSpaceEventTemplateName() }}</strong
-            >?
+            <strong>{{ chaosSpaceEventTemplateName() }}</strong>?
           </p>
 
           <h4 class="mb-2 font-bold">

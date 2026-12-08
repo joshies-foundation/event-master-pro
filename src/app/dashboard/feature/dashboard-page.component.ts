@@ -105,8 +105,7 @@ import { RouterLink } from '@angular/router';
                             <p class="mb-1">
                               Gameboard moves for turn
                               <strong>{{ vm.roundNumber | number }}</strong>
-                              of <strong>{{ vm.numRounds }}</strong
-                              >.
+                              of <strong>{{ vm.numRounds }}</strong>.
                             </p>
                             <p>Let's get rolling!</p>
                           </div>
@@ -244,8 +243,7 @@ import { RouterLink } from '@angular/router';
                           <p class="mb-1">
                             Gameboard moves for turn
                             <strong>{{ vm.roundNumber + 1 | number }}</strong>
-                            of <strong>{{ vm.numRounds }}</strong
-                            >.
+                            of <strong>{{ vm.numRounds }}</strong>.
                           </p>
 
                           <p class="mb-4">Then, our next event:</p>
@@ -267,8 +265,7 @@ import { RouterLink } from '@angular/router';
                           <p class="mb-1">
                             Gameboard moves for turn
                             <strong>{{ vm.roundNumber + 1 | number }}</strong>
-                            of <strong>{{ vm.numRounds }}</strong
-                            >.
+                            of <strong>{{ vm.numRounds }}</strong>.
                           </p>
 
                           <p class="mb-4">Then, our next event:</p>
