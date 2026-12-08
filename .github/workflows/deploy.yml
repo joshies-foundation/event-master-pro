@@ -25,7 +25,7 @@ jobs:
     outputs:
       pending: ${{ steps.dry-run.outputs.pending }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/install
       - name: List the migrations pending on PROD
         id: dry-run
@@ -49,7 +49,7 @@ jobs:
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/install
       - name: Push migrations to TEST
         run: npx supabase db push --skip-vault --yes --remote="$SUPABASE_TEST_REF" </dev/null
@@ -74,7 +74,7 @@ jobs:
       NG_APP_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NG_APP_SUPABASE_PUBLISHABLE_KEY }}
       NG_APP_VAPID_PUBLIC_KEY: ${{ vars.NG_APP_VAPID_PUBLIC_KEY }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/install
       - name: Check the build variables
         run: |
