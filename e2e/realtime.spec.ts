@@ -211,14 +211,14 @@ test('a row deleted while the socket is down is gone after reconnect', async ({
   const supabase = await signInAsColin(baseURL!, {
     transport: network.transport,
   });
+  let participantIds: number[] = [];
+  const subscription = realtimeUpdatesFromTable(
+    supabase,
+    Table.EventParticipant,
+    `team_id=eq.${team_id}`,
+  ).subscribe((rows) => (participantIds = rows.map((row) => row.id)));
 
   try {
-    let participantIds: number[] = [];
-    realtimeUpdatesFromTable(
-      supabase,
-      Table.EventParticipant,
-      `team_id=eq.${team_id}`,
-    ).subscribe((rows) => (participantIds = rows.map((row) => row.id)));
     await expect.poll(() => participantIds).toContain(id);
 
     network.hold();
@@ -229,6 +229,7 @@ test('a row deleted while the socket is down is gone after reconnect', async ({
     await expect.poll(() => participantIds).not.toContain(id);
     expect(participantIds.length).toBeGreaterThan(0);
   } finally {
+    subscription.unsubscribe();
     await supabase.removeAllChannels();
     await network.close();
   }
