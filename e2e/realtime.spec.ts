@@ -4,7 +4,7 @@ import {
   SupabaseClient,
 } from '@supabase/supabase-js';
 import { AddressInfo, connect as connectTcp, createServer } from 'node:net';
-import { firstValueFrom } from 'rxjs';
+import { Subscription, firstValueFrom } from 'rxjs';
 import { Database } from '../src/app/shared/util/schema';
 import {
   realtimeUpdatesFromTable,
@@ -215,10 +215,11 @@ test('a row deleted while the socket is down is gone after reconnect', async ({
   const supabase = await signInAsColin(baseURL!, {
     transport: network.transport,
   });
+  let subscription: Subscription | undefined;
 
   try {
     let participantIds: number[] = [];
-    realtimeUpdatesFromTable(
+    subscription = realtimeUpdatesFromTable(
       supabase,
       Table.EventParticipant,
       `team_id=eq.${team_id}`,
@@ -233,6 +234,7 @@ test('a row deleted while the socket is down is gone after reconnect', async ({
     await expect.poll(() => participantIds).not.toContain(id);
     expect(participantIds.length).toBeGreaterThan(0);
   } finally {
+    subscription?.unsubscribe();
     await supabase.removeAllChannels();
     await network.close();
   }
