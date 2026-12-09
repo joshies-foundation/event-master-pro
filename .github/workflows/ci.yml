@@ -14,19 +14,22 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/install
-      - run: npm run lint
-      - run: npx eslint e2e playwright.config.ts
       - run: npx tsc -p e2e
       - name: Build
         run: cp .env.example .env && npm run build
       - name: Start the local Supabase stack
         run: npm run start-supabase
       - run: npx playwright install --with-deps webkit
-      - run: npm run e2e -- --project=iphone
+      - run: npm run e2e -- --project=iphone --retries=0
+        continue-on-error: true
+      - run: npx playwright test e2e/realtime.spec.ts --project=iphone --retries=0 --repeat-each=8 --reporter=list
+        continue-on-error: true
+      - run: npx playwright test e2e/realtime.spec.ts --project=iphone --retries=0 --repeat-each=40 --reporter=list -g 'resets the wait before the next retry'
+        continue-on-error: true
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:

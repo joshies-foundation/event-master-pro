@@ -38,8 +38,10 @@ class DroppableWebSocket extends WebSocket {
   static joins = 0;
   static onJoin: (topic: string) => void = () => {};
 
+  static made = 0;
   constructor(...args: ConstructorParameters<typeof WebSocket>) {
     super(...args);
+    DroppableWebSocket.made++;
     DroppableWebSocket.latest = this;
   }
 
@@ -64,7 +66,9 @@ function connect(
     transport = DroppableWebSocket,
     timeout,
     reconnectAfterMs,
+    logger,
   }: {
+    logger?: (kind: string, msg: string, data?: unknown) => void;
     fetch?: typeof globalThis.fetch;
     transport?: typeof WebSocket;
     timeout?: number;
@@ -77,7 +81,7 @@ function connect(
     {
       auth: { persistSession: false },
       global: { fetch },
-      realtime: { transport, timeout, reconnectAfterMs },
+      realtime: { transport, timeout, reconnectAfterMs, logger },
     },
   );
 }
@@ -314,8 +318,14 @@ test('a reconnect that finds the same rows resets the wait before the next retry
   baseURL,
 }) => {
   const attempts: number[] = [];
+  const t0 = Date.now();
+  const trace: string[] = [];
+  const note = (line: string) => trace.push(`${Date.now() - t0} ${line}`);
   const supabase = await signInAsColin(baseURL!, {
+    logger: (kind, msg, data) =>
+      note(`${kind} ${msg} ${JSON.stringify(data)?.slice(0, 400)}`),
     reconnectAfterMs: (attempt) => {
+      note(`reconnectAfterMs ${attempt}`);
       attempts.push(attempt);
       return 10;
     },
@@ -332,7 +342,49 @@ test('a reconnect that finds the same rows resets the wait before the next retry
 
     for (let drop = 0; drop < 3; drop++) {
       const { topic } = supabase.getChannels()[0];
+      note(
+        `DROP ${drop} channels ${supabase
+          .getChannels()
+          .map((c) => c.topic + ':' + c.state)
+          .join(',')} made ${DroppableWebSocket.made}`,
+      );
+      console.log(
+        'PROBE drop',
+        drop,
+        'topic',
+        topic,
+        'channels',
+        supabase
+          .getChannels()
+          .map((c) => c.topic + ':' + c.state)
+          .join(','),
+        'latestState',
+        DroppableWebSocket.latest!.readyState,
+        'made',
+        DroppableWebSocket.made,
+        'connected',
+        supabase.realtime.isConnected(),
+      );
       DroppableWebSocket.latest!.close();
+      setTimeout(
+        () =>
+          console.log(
+            'PROBE +2s drop',
+            drop,
+            'channels',
+            supabase
+              .getChannels()
+              .map((c) => c.topic + ':' + c.state)
+              .join(','),
+            'made',
+            DroppableWebSocket.made,
+            'connected',
+            supabase.realtime.isConnected(),
+            'latestState',
+            DroppableWebSocket.latest!.readyState,
+          ),
+        2000,
+      );
       await expect.poll(() => supabase.getChannels()[0]?.topic).not.toBe(topic);
       await expect.poll(() => supabase.getChannels()[0]?.state).toBe('joined');
       await sleep(500);
@@ -340,6 +392,17 @@ test('a reconnect that finds the same rows resets the wait before the next retry
 
     expect(attempts.length).toBeGreaterThanOrEqual(3);
     expect(Math.max(...attempts)).toBe(1);
+  } catch (error) {
+    note(
+      `FAIL channels ${supabase
+        .getChannels()
+        .map((c) => c.topic + ':' + c.state)
+        .join(
+          ',',
+        )} made ${DroppableWebSocket.made} connected ${supabase.realtime.isConnected()}`,
+    );
+    console.log('TRACE\n' + trace.join('\n'));
+    throw error;
   } finally {
     await supabase.removeAllChannels();
   }
